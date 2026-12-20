@@ -45,7 +45,13 @@ Set-Location .\ReChorus-master\src
 
 ### 2.2 按报告设置复跑六组实验
 
-在 `ReChorus-master/src` 中执行。训练轮数为 3，Grocery 的训练批大小为 256，MovieLens-1M 为 512。两套数据的评测批大小均为 512。随项目附带的 `run_course_experiments.ps1` 将两个数据集的训练批大小都设成了 512。要对照报告数值，请使用下面这组命令。日志和权重写入 `local-run`。
+在项目根目录 `ReChorus-master` 运行一键脚本。每组训练 3 轮，Grocery 的训练批大小为 256，MovieLens-1M 为 512，与报告实测配置一致。两套数据的评测批大小均为 512。
+
+```powershell
+.\run_course_experiments.ps1
+```
+
+一键脚本使用 ReChorus 的默认 `log/` 和 `model/` 目录。如果希望固定使用 CPU，并把新日志和权重写入 `local-run/`，可在 `ReChorus-master/src` 中执行以下命令。
 
 ```powershell
 $python = '..\..\.venv\Scripts\python.exe'
