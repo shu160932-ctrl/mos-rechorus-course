@@ -10,7 +10,9 @@
 
 2026 年 12 月 20 日核查时，MoS 论文摘要所列的官方 GitHub 仓库为空，仓库中尚无公开代码。课程版 MoS 依据论文中的方法描述和公式，在 ReChorus 框架中独立实现。训练和评测沿用 ReChorus 提供的接口。[MoS 论文](https://arxiv.org/abs/2604.20858) · [官方仓库](https://github.com/xiaolin-cs/MoS)
 
-运行命令、结果核对和模型逐步解析见 [课程操作指南](./COURSE_README.md)，模型实现在 [MoS.py](./src/models/sequential/MoS.py)。
+综合版将两种实现接入同一套 ReChorus。命令行模型名 `MoS` 对应 [轻量版](./src/models/sequential/MoS.py)，适合快速复跑和保留原报告的可复现基线。`MoSFull` 对应 [三阶段版](./src/models/sequential/MoSFull.py)，包含 Transformer 专家、温度化余弦路由、k-means 初始化和负载均衡。训练阶段由 [MoSRunner](./src/helpers/MoSRunner.py) 控制。
+
+安装依赖、补充基线、运行多训练种子对照、评估候选排名融合和核对日志的步骤见 [课程操作指南](./COURSE_README.md)。模型的数据流、训练阶段与核查方法见 [技术详解](./docs/Course_Implementation.md)。[综合版实验汇总](./results/extended_results.json) 包含原复跑、同协议对照和新增实验的指标。完整提交包另附报告、处理后数据、原始日志和用于复算的检查点。
 
 ReChorus2.0 is a modular and task-flexible PyTorch library for recommendation, especially for research purpose. It aims to provide researchers a flexible framework to implement various recommendation tasks, compare different algorithms, and adapt to diverse and highly-customized data inputs. We hope ReChorus2.0 can serve as a more convinient and user-friendly tool for researchers, so as to form a "Chorus" of recommendation tasks and algorithms.
 

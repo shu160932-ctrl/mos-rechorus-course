@@ -1,0 +1,484 @@
+{
+  "course_rerun": {
+    "Grocery_Course": {
+      "FPMC": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.0483",
+          "NDCG@5": "0.0327",
+          "HR@10": "0.0933",
+          "NDCG@10": "0.0474"
+        }
+      },
+      "GRU4Rec": {
+        "best_epoch": 2,
+        "metrics": {
+          "HR@5": "0.0767",
+          "NDCG@5": "0.0545",
+          "HR@10": "0.1483",
+          "NDCG@10": "0.0773"
+        }
+      },
+      "MoS": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.0833",
+          "NDCG@5": "0.0554",
+          "HR@10": "0.1517",
+          "NDCG@10": "0.0772"
+        }
+      }
+    },
+    "MovieLens_1M_Course": {
+      "FPMC": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.3200",
+          "NDCG@5": "0.2200",
+          "HR@10": "0.4733",
+          "NDCG@10": "0.2698"
+        }
+      },
+      "GRU4Rec": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.2767",
+          "NDCG@5": "0.1894",
+          "HR@10": "0.4300",
+          "NDCG@10": "0.2391"
+        }
+      },
+      "MoS": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.2783",
+          "NDCG@5": "0.1888",
+          "HR@10": "0.4367",
+          "NDCG@10": "0.2406"
+        }
+      }
+    }
+  },
+  "matched": {
+    "Grocery_Course": {
+      "MoS": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.0833",
+          "NDCG@5": "0.0554",
+          "HR@10": "0.1517",
+          "NDCG@10": "0.0772"
+        }
+      },
+      "MoSFull": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.0850",
+          "NDCG@5": "0.0597",
+          "HR@10": "0.1533",
+          "NDCG@10": "0.0817"
+        }
+      }
+    },
+    "MovieLens_1M_Course": {
+      "MoS": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.2783",
+          "NDCG@5": "0.1888",
+          "HR@10": "0.4367",
+          "NDCG@10": "0.2406"
+        }
+      },
+      "MoSFull": {
+        "best_epoch": 3,
+        "metrics": {
+          "HR@5": "0.2767",
+          "NDCG@5": "0.1866",
+          "HR@10": "0.4333",
+          "NDCG@10": "0.2375"
+        }
+      }
+    }
+  },
+  "full_historical": {
+    "Grocery_and_Gourmet_Food": {
+      "GRU4Rec": {
+        "best_epoch": 37,
+        "metrics": {
+          "HR@5": "0.3711",
+          "NDCG@5": "0.2655",
+          "HR@10": "0.4764",
+          "NDCG@10": "0.2996"
+        }
+      },
+      "ComiRec": {
+        "best_epoch": 31,
+        "metrics": {
+          "HR@5": "0.3722",
+          "NDCG@5": "0.2657",
+          "HR@10": "0.4742",
+          "NDCG@10": "0.2986"
+        }
+      },
+      "SASRec": {
+        "best_epoch": 40,
+        "metrics": {
+          "HR@5": "0.3926",
+          "NDCG@5": "0.2955",
+          "HR@10": "0.4785",
+          "NDCG@10": "0.3234"
+        }
+      },
+      "MoS": {
+        "best_epoch": 40,
+        "metrics": {
+          "HR@5": "0.4008",
+          "NDCG@5": "0.2999",
+          "HR@10": "0.4951",
+          "NDCG@10": "0.3305"
+        }
+      },
+      "MoS-noItem": {
+        "best_epoch": 39,
+        "metrics": {
+          "HR@5": "0.4047",
+          "NDCG@5": "0.3029",
+          "HR@10": "0.4957",
+          "NDCG@10": "0.3323"
+        }
+      },
+      "MoS-noWindow": {
+        "best_epoch": 40,
+        "metrics": {
+          "HR@5": "0.3885",
+          "NDCG@5": "0.2906",
+          "HR@10": "0.4804",
+          "NDCG@10": "0.3205"
+        }
+      },
+      "MoS-a0.15": {
+        "best_epoch": 40,
+        "metrics": {
+          "HR@5": "0.3990",
+          "NDCG@5": "0.2984",
+          "HR@10": "0.4892",
+          "NDCG@10": "0.3276"
+        }
+      },
+      "MoS-a0.35": {
+        "best_epoch": 39,
+        "metrics": {
+          "HR@5": "0.4049",
+          "NDCG@5": "0.3035",
+          "HR@10": "0.4983",
+          "NDCG@10": "0.3337"
+        }
+      }
+    },
+    "MovieLens_1M": {
+      "GRU4Rec": {
+        "best_epoch": 15,
+        "metrics": {
+          "HR@5": "0.4703",
+          "NDCG@5": "0.3368",
+          "HR@10": "0.6427",
+          "NDCG@10": "0.3923"
+        }
+      },
+      "ComiRec": {
+        "best_epoch": 15,
+        "metrics": {
+          "HR@5": "0.5144",
+          "NDCG@5": "0.3773",
+          "HR@10": "0.6660",
+          "NDCG@10": "0.4263"
+        }
+      },
+      "SASRec": {
+        "best_epoch": 15,
+        "metrics": {
+          "HR@5": "0.5103",
+          "NDCG@5": "0.3725",
+          "HR@10": "0.6628",
+          "NDCG@10": "0.4220"
+        }
+      },
+      "MoS": {
+        "best_epoch": 18,
+        "metrics": {
+          "HR@5": "0.5162",
+          "NDCG@5": "0.3765",
+          "HR@10": "0.6663",
+          "NDCG@10": "0.4250"
+        }
+      }
+    }
+  },
+  "extended": {
+    "Grocery_Course": {
+      "baselines_seed_2026": {
+        "SASRec": {
+          "best_epoch": 3,
+          "metrics": {
+            "HR@5": "0.0867",
+            "NDCG@5": "0.0572",
+            "HR@10": "0.1433",
+            "NDCG@10": "0.0758"
+          }
+        },
+        "ComiRec": {
+          "best_epoch": 2,
+          "metrics": {
+            "HR@5": "0.0617",
+            "NDCG@5": "0.0406",
+            "HR@10": "0.1150",
+            "NDCG@10": "0.0576"
+          }
+        }
+      },
+      "across_training_seeds": {
+        "MoS": {
+          "runs": {
+            "2026": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.0833",
+                "NDCG@5": "0.0554",
+                "HR@10": "0.1517",
+                "NDCG@10": "0.0772"
+              }
+            },
+            "2027": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.0800",
+                "NDCG@5": "0.0505",
+                "HR@10": "0.1467",
+                "NDCG@10": "0.0722"
+              }
+            },
+            "2028": {
+              "best_epoch": 1,
+              "metrics": {
+                "HR@5": "0.0767",
+                "NDCG@5": "0.0525",
+                "HR@10": "0.1250",
+                "NDCG@10": "0.0679"
+              }
+            }
+          },
+          "aggregate": {
+            "HR@5": {
+              "mean": 0.08,
+              "sample_sd": 0.0033
+            },
+            "NDCG@5": {
+              "mean": 0.0528,
+              "sample_sd": 0.002464
+            },
+            "HR@10": {
+              "mean": 0.141133,
+              "sample_sd": 0.014194
+            },
+            "NDCG@10": {
+              "mean": 0.072433,
+              "sample_sd": 0.004654
+            }
+          }
+        },
+        "MoSFull": {
+          "runs": {
+            "2026": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.0850",
+                "NDCG@5": "0.0597",
+                "HR@10": "0.1533",
+                "NDCG@10": "0.0817"
+              }
+            },
+            "2027": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.0717",
+                "NDCG@5": "0.0450",
+                "HR@10": "0.1367",
+                "NDCG@10": "0.0659"
+              }
+            },
+            "2028": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.0783",
+                "NDCG@5": "0.0505",
+                "HR@10": "0.1300",
+                "NDCG@10": "0.0672"
+              }
+            }
+          },
+          "aggregate": {
+            "HR@5": {
+              "mean": 0.078333,
+              "sample_sd": 0.00665
+            },
+            "NDCG@5": {
+              "mean": 0.051733,
+              "sample_sd": 0.007427
+            },
+            "HR@10": {
+              "mean": 0.14,
+              "sample_sd": 0.011995
+            },
+            "NDCG@10": {
+              "mean": 0.0716,
+              "sample_sd": 0.008771
+            }
+          }
+        }
+      },
+      "budget_12_seed_2026": {
+        "MoS": {
+          "best_epoch": 12,
+          "metrics": {
+            "HR@5": "0.0767",
+            "NDCG@5": "0.0522",
+            "HR@10": "0.1433",
+            "NDCG@10": "0.0736"
+          }
+        },
+        "MoSFull": {
+          "best_epoch": 7,
+          "metrics": {
+            "HR@5": "0.0933",
+            "NDCG@5": "0.0615",
+            "HR@10": "0.1633",
+            "NDCG@10": "0.0838"
+          }
+        }
+      }
+    },
+    "MovieLens_1M_Course": {
+      "baselines_seed_2026": {
+        "SASRec": {
+          "best_epoch": 3,
+          "metrics": {
+            "HR@5": "0.2967",
+            "NDCG@5": "0.1923",
+            "HR@10": "0.4600",
+            "NDCG@10": "0.2446"
+          }
+        },
+        "ComiRec": {
+          "best_epoch": 3,
+          "metrics": {
+            "HR@5": "0.3000",
+            "NDCG@5": "0.1986",
+            "HR@10": "0.4417",
+            "NDCG@10": "0.2447"
+          }
+        }
+      },
+      "across_training_seeds": {
+        "MoS": {
+          "runs": {
+            "2026": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.2783",
+                "NDCG@5": "0.1888",
+                "HR@10": "0.4367",
+                "NDCG@10": "0.2406"
+              }
+            },
+            "2027": {
+              "best_epoch": 2,
+              "metrics": {
+                "HR@5": "0.2950",
+                "NDCG@5": "0.1900",
+                "HR@10": "0.4517",
+                "NDCG@10": "0.2405"
+              }
+            },
+            "2028": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.3000",
+                "NDCG@5": "0.1952",
+                "HR@10": "0.4550",
+                "NDCG@10": "0.2451"
+              }
+            }
+          },
+          "aggregate": {
+            "HR@5": {
+              "mean": 0.2911,
+              "sample_sd": 0.011364
+            },
+            "NDCG@5": {
+              "mean": 0.191333,
+              "sample_sd": 0.003402
+            },
+            "HR@10": {
+              "mean": 0.4478,
+              "sample_sd": 0.009753
+            },
+            "NDCG@10": {
+              "mean": 0.242067,
+              "sample_sd": 0.002627
+            }
+          }
+        },
+        "MoSFull": {
+          "runs": {
+            "2026": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.2767",
+                "NDCG@5": "0.1866",
+                "HR@10": "0.4333",
+                "NDCG@10": "0.2375"
+              }
+            },
+            "2027": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.3067",
+                "NDCG@5": "0.1990",
+                "HR@10": "0.4333",
+                "NDCG@10": "0.2395"
+              }
+            },
+            "2028": {
+              "best_epoch": 3,
+              "metrics": {
+                "HR@5": "0.3083",
+                "NDCG@5": "0.2031",
+                "HR@10": "0.4550",
+                "NDCG@10": "0.2503"
+              }
+            }
+          },
+          "aggregate": {
+            "HR@5": {
+              "mean": 0.297233,
+              "sample_sd": 0.0178
+            },
+            "NDCG@5": {
+              "mean": 0.196233,
+              "sample_sd": 0.008591
+            },
+            "HR@10": {
+              "mean": 0.440533,
+              "sample_sd": 0.012529
+            },
+            "NDCG@10": {
+              "mean": 0.242433,
+              "sample_sd": 0.006886
+            }
+          }
+        }
+      }
+    }
+  }
+}

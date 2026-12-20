@@ -14,7 +14,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import cm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import Image, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from reportlab.platypus import Image, KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -79,10 +79,11 @@ def build_pdf() -> Path:
         styles[heading].keepWithNext = True
     md = (REPORT_DIR / "报告正文.md").read_text(encoding="utf-8").splitlines()
     out = REPORT_DIR / "期末大作业报告-MoS复现.pdf"
-    doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=2.1 * cm, leftMargin=2.1 * cm, topMargin=1.8 * cm, bottomMargin=1.7 * cm, title="基于主题感知混合专家的长序列推荐算法复现与分析")
+    doc = SimpleDocTemplate(str(out), pagesize=A4, rightMargin=2.1 * cm, leftMargin=2.1 * cm, topMargin=1.8 * cm, bottomMargin=1.7 * cm, title=md[0].removeprefix("# "))
     story = []
     i = 0
     first_line = True
+    figure = 0
     while i < len(md):
         line = md[i].strip()
         if not line:
@@ -99,9 +100,13 @@ def build_pdf() -> Path:
             match = re.match(r"!\[(.*?)\]\((.*?)\)", line)
             if match:
                 image_path = REPORT_DIR / match.group(2)
-                story.append(Spacer(1, 5))
-                story.append(Image(str(image_path), width=16.2 * cm, height=6.65 * cm))
-                story.append(Paragraph("图1 两个数据集上的课程规模测试结果", styles["caption"]))
+                figure += 1
+                asset = Image(str(image_path))
+                scale = min(16.2 * cm / asset.imageWidth, 6.65 * cm / asset.imageHeight)
+                asset.drawWidth = asset.imageWidth * scale
+                asset.drawHeight = asset.imageHeight * scale
+                caption = Paragraph(f"图{figure} {_inline(match.group(1))}", styles["caption"])
+                story.append(KeepTogether([Spacer(1, 5), asset, caption]))
         elif line.startswith("|"):
             rows = []
             while i < len(md) and md[i].strip().startswith("|"):
@@ -118,13 +123,16 @@ def build_pdf() -> Path:
                 ("GRID", (0, 0), (-1, -1), 0.45, colors.HexColor("#9AAABD")),
                 ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
                 ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#F6F8FA")]),
-                ("TOPPADDING", (0, 0), (-1, -1), 5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+                ("TOPPADDING", (0, 0), (-1, -1), 3.5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 3.5),
             ]))
             story.append(table)
             story.append(Spacer(1, 8))
         elif first_line or line.startswith("小组编号："):
-            story.append(Paragraph(_inline(line), styles["meta"]))
+            metadata = _inline(line).replace("　综合版代码仓库：", "<br/>综合版代码仓库：")
+            metadata = re.sub(r"(https://github\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/tree/main)$",
+                              r'<link href="\1" color="#245886">\1</link>', metadata)
+            story.append(Paragraph(metadata, styles["meta"]))
             first_line = False
         else:
             story.append(Paragraph(_inline(line), styles["body"]))

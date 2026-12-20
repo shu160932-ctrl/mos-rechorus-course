@@ -1,10 +1,63 @@
 # MoS 长序列推荐复现（ReChorus）
 
-本项目依据课程要求，在 ReChorus 2.0 中实现论文 *Mixture of Sequence: Theme-Aware Mixture-of-Experts for Long-Sequence Recommendation* 的课程规模复现，并与 FPMC、GRU4Rec 在 Amazon Grocery 与 MovieLens-1M 两个真实数据集上进行统一评测。
+本项目在 ReChorus 2.0 中复现论文 *Mixture of Sequence: Theme-Aware Mixture-of-Experts for Long-Sequence Recommendation*，提供轻量版和三阶段版。Amazon Grocery 和 MovieLens-1M 各包含一个课程子集和一套较大规模设置。
 
 ## 代码来源
 
-2026 年 12 月 20 日核查时，MoS 论文摘要所列的官方 GitHub 仓库为空，仓库中尚无公开代码。课程版 MoS 依据论文中的方法描述和公式，在 ReChorus 框架中独立实现。指南中的训练命令运行的是课程版 [MoS.py](./src/models/sequential/MoS.py)，训练和评测沿用 ReChorus 提供的接口。[MoS 论文](https://arxiv.org/abs/2604.20858) · [官方仓库](https://github.com/xiaolin-cs/MoS)
+2026 年 12 月 20 日核查时，MoS 论文摘要所列的官方 GitHub 仓库为空，仓库中尚无公开代码。课程版 MoS 依据论文中的方法描述和公式，在 ReChorus 框架中独立实现。轻量版和三阶段版的入口分别为 [MoS.py](./src/models/sequential/MoS.py) 和 [MoSFull.py](./src/models/sequential/MoSFull.py)。[MoS 论文](https://arxiv.org/abs/2604.20858) · [官方仓库](https://github.com/xiaolin-cs/MoS)
+
+## 综合版的两种运行设置
+
+综合版保留 `MoS` 作为课堂快速复跑模型，新增 `MoSFull` 作为组员实现的三阶段模型。命令从综合版根目录执行。使用 Python 3.12，并用 `python -m pip install -r requirements.txt` 安装依赖。如果项目与现有 `.venv` 同级，正文中的 `python` 可以替换为 `..\.venv\Scripts\python.exe`。提交包已经提供两套子集和两套较大规模实验的处理后数据。
+
+从 GitHub 克隆时，可先查看 `results/extended_results.json`。训练和候选审计需要提交包中的处理后数据，日志核对、排名融合和补齐检查还会分别读取包内的原始日志或检查点。可在解压后的完整项目中执行下列命令。
+
+```powershell
+python tools/compare_mos.py --output matched_rerun
+python tools/verify_evidence.py
+```
+
+第一条命令在两个课程子集上对照两种模型，统一数据和三轮训练预算。它写入新指定的输出目录。第二条命令读取提交包中的日志，输出逐次测试指标、三个训练种子的均值与样本标准差。模型数据流与各阶段的日志位置见 [技术详解](./docs/Course_Implementation.md)。
+
+### 补充基线与训练种子
+
+以下命令保留原始 CSV 和 99 个固定负例，只改变训练模型或训练种子。提交包中的原始日志位于 `evidence/extended/seed-*/logs`。输出的新检查点和日志各自写入给定目录。
+
+```powershell
+python tools/compare_mos.py --seed 2026 --model SASRec --model ComiRec --output extra-local/seed-2026
+python tools/compare_mos.py --seed 2027 --output extra-local/seed-2027
+python tools/compare_mos.py --seed 2028 --output extra-local/seed-2028
+python tools/compare_mos.py --dataset Grocery_Course --epochs 12 --output extra-local/budget-12
+python tools/check_padding.py
+python tools/audit_candidates.py
+```
+
+补齐检查读取种子 2026 的已交付检查点。分数差阈值为 0.00001，结果同时列出正例名次发生变化的样本数，可对照 `evidence/extended/padding_check.json`。三轮对照在两种 MoS 上使用三个训练种子。SASRec 和 ComiRec 各在两个课程子集上运行一次。Grocery 的 12 轮实验使用同一初始种子，三阶段版前两轮仍分别用于主干和主题预热。完整四项测试指标可在日志和 `results/extended_results.json` 中查阅。
+
+候选审计只读取四套 CSV，输出数据规模、候选长度、重复项，以及正例和目录外物品的检查结果，可对照 `evidence/extended/data_audit.json`。
+
+使用 PyCharm 时，打开综合版根目录，在 Python 运行配置中选择已安装项目依赖的解释器。将 Script path 指向 `tools/compare_mos.py`，Working directory 设为综合版根目录，Parameters 例如填入 `--dataset Grocery_Course --model MoSFull --output pycharm-detailed`。用于快速核对时，可以将 Script path 换为 `tools/verify_evidence.py` 并清空 Parameters。训练日志的 `Test After Training` 表示对应组已完成最终测试。
+
+### 候选排名融合
+
+以下命令使用提交包中的四个同协议检查点复算候选排名融合。脚本先用验证集 NDCG@5 选权重，再在测试集评估选中的方案。报告使用的原始结果见 `matched_run/fusion_results.json`。使用自己刚训练的检查点时，添加 `--model-dir matched_rerun/models`。请为每次运行指定新的输出文件。
+
+```powershell
+python tools/evaluate_fusion.py --output matched_rerun/fusion_results.json
+```
+
+### 较大规模设置
+
+组员的较大规模设置可以通过下面的命令复跑。A 为 Grocery，B 为 MovieLens-1M，输出位于 `full_run`。`evidence/full/logs` 中的历史日志以 `MoS` 命名，在综合版 CLI 中对应 `MoSFull`。较大规模 MovieLens 采用评分大于等于 4 和按时间切分，与课程子集的用户抽样及留一法不同。
+
+```powershell
+python tools/run_full_experiments.py --stream A
+python tools/run_full_experiments.py --stream B
+```
+
+安装 `matplotlib` 后，会话探索和历史路由分配可以分别用 `python analysis/session_hopping.py` 和 `python analysis/routing_analysis.py` 重画。更换数据集时，路由分析使用 `--dataset MovieLens_1M`。新训练导出的分配可以通过 `--assignments` 指定。
+
+以下原课程指南仍可用于复跑 FPMC、GRU4Rec 和轻量版 MoS。使用新版压缩包时，实际解压目录可以替代示例里的 `ReChorus-master`。
 
 ## 目录
 

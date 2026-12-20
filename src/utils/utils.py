@@ -1,5 +1,6 @@
 # -*- coding: UTF-8 -*-
 
+from ast import literal_eval
 import os
 import random
 import logging
@@ -47,7 +48,10 @@ def check(check_list: List[tuple]) -> NoReturn:
 def eval_list_columns(df: pd.DataFrame) -> pd.DataFrame:
 	for col in df.columns:
 		if pd.api.types.is_string_dtype(df[col]):
-			df[col] = df[col].apply(lambda x: eval(str(x)))  # some list-value columns
+			df[col] = df[col].map(
+				lambda value: literal_eval(value)
+				if isinstance(value, str) and value.lstrip().startswith(('[', '(')) else value
+			)
 	return df
 
 

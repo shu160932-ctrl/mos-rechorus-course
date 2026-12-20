@@ -15,3 +15,10 @@ search.py
 /log/
 /report/
 /.venv/
+/matched_run/models/
+/full_run/
+/evidence/
+/rerun/
+/matched_run/
+/data/**/raw/
+/*.zip
